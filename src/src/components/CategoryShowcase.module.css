@@ -1,0 +1,116 @@
+.categoryBlock {
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .categoryBlock {
+    margin-bottom: 5rem;
+  }
+}
+
+.categoryBlock:last-child {
+  margin-bottom: 0;
+}
+
+/* hide scrollbar */
+.noScrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.noScrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* card */
+.card {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: #18181b;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.5s ease,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.5s ease;
+}
+
+.cardActive {
+  opacity: 1;
+  transform: scale(1);
+  filter: brightness(1);
+  z-index: 10;
+}
+
+/* inactive = dimmed, still in full color (no black & white) */
+.cardInactive {
+  opacity: 1;
+  transform: scale(0.92);
+  filter: brightness(0.5);
+  z-index: 1;
+}
+
+/* zoom effect */
+.zoomContainer {
+  overflow: hidden;
+}
+
+.zoomImage {
+  transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+.zoomContainer:hover .zoomImage {
+  transform: scale(1.05);
+}
+
+/* arrows */
+.arrowButton {
+  position: absolute;
+  top: 45%;
+  left: 3%;
+  transform: translateY(-50%);
+  z-index: 30;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 9999px;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.arrowButton:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.rightArrow {
+  left: auto;
+  right: 3%;
+}
+
+/* view all link */
+.viewAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  transition: opacity 0.3s ease, gap 0.3s ease;
+}
+
+.viewAll:hover {
+  opacity: 1;
+  gap: 10px;
+}
