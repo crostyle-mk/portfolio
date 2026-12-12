@@ -16,25 +16,23 @@ html {
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 100;
+  z-index: 100; /* stays above the mobile menu so the X is clickable */
+  padding-top: env(safe-area-inset-top, 0px);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, transparent 100%);
   transition: background 0.4s ease;
 }
 
-.navbar:not(.scrolled),
+/* kept because Navbar.jsx still toggles it */
 .scrolled {
-  background: linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, transparent 100%);
-}
-
-.scrolled {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  box-shadow: none !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
 }
 
 .navbarInner {
-  max-width: 1500px;
+  width: 100%;
   margin: 0 auto;
-  padding: 0 40px;
+  padding: 0 6%; /* lines up with the px-[6%] used by your sections */
   height: 68px;
   display: flex;
   align-items: center;
@@ -61,15 +59,21 @@ html {
 .navbarLinks {
   display: flex;
   align-items: center;
-  gap: 50px;
+  gap: clamp(24px, 3.5vw, 56px);
   list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.navbarLinks li { position: relative; }
+.navbarLinks li {
+  position: relative;
+}
 
 .navbarLinks li a {
+  position: relative;
+  display: inline-block;
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(0.7rem, 3vw, 0.03rem);
+  font-size: clamp(0.7rem, 0.55rem + 0.3vw, 0.9rem);
   font-weight: 500;
   letter-spacing: 0.28em;
   text-transform: uppercase;
@@ -100,7 +104,10 @@ html {
   gap: 5px;
   background: none;
   border: none;
-  z-index: 110;
+  padding: 10px;
+  margin-right: -10px; /* keeps the lines aligned with the 6% edge */
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .hamburgerLine {
@@ -125,21 +132,29 @@ html {
   right: 0;
   width: 100%;
   height: 100vh;
+  height: 100dvh; /* real visible height on mobile browsers */
   background: #050505;
-  z-index: 105;
+  z-index: 99; /* below .navbar (100) so logo + X stay visible */
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   transform: translateX(100%);
-  transition: transform 0.45s cubic-bezier(0.77, 0, 0.18, 1);
+  visibility: hidden; /* closed links can't be tabbed to */
+  transition: transform 0.45s cubic-bezier(0.77, 0, 0.18, 1),
+    visibility 0s linear 0.45s;
 }
 
-.mobileMenu.open { transform: translateX(0); }
+.mobileMenu.open {
+  transform: translateX(0);
+  visibility: visible;
+  transition-delay: 0s;
+}
 
 .mobileMenuLinks {
   list-style: none;
   text-align: center;
+  margin: 0;
   padding: 0;
 }
 
@@ -155,7 +170,9 @@ html {
   padding: 15px 0;
 }
 
-@media (max-width: 768px) {
+/* matches Tailwind md (desktop starts at 768px) */
+@media (max-width: 767px) {
   .navbarLinks { display: none; }
   .hamburger { display: flex; }
 }
+

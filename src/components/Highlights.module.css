@@ -60,3 +60,19 @@
     transform: scale(1.1);
   }
 }
+/* ---------- hover zoom (pointer devices only) ---------- */
+.zoomContainer {
+  overflow: hidden;
+}
+
+.zoomImage {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(1);
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .zoomContainer:hover .zoomImage {
+    transform: scale(1.05);
+  }
+}

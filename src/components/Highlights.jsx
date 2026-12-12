@@ -142,7 +142,7 @@ const Highlights = () => {
                 }}
               >
                 <div
-                  className={`${styles.card} ${
+                  className={`${styles.card} ${styles.zoomContainer} ${
                     isActive ? styles.cardActive : styles.cardInactive
                   }`}
                   style={{
@@ -157,7 +157,8 @@ const Highlights = () => {
                     alt={`Highlight ${idx + 1}`}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover will-change-[transform]"
+                    draggable={false}
+                    className={`${styles.zoomImage} w-full h-full object-cover`}
                     onError={(e) => {
                       e.target.style.display = "none";
                       e.target.parentElement.style.backgroundColor = "#27272a";

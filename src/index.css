@@ -9,9 +9,15 @@ html, body, #root {
   width: 100%;
   min-height: 100vh;
   overflow-x: hidden;
+}
 
-  /* SOLID CINEMATIC BACKGROUND */
-  background: #101010 !important;
+/* dark fallback only on html, so the grade layer shows through body + #root */
+html {
+  background: #101010;
+}
+
+body, #root {
+  background: transparent !important;
 }
 
 /* HIDE NATIVE SCROLLBAR (optional) */

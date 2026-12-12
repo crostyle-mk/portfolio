@@ -1,0 +1,20 @@
+.grade {
+  position: fixed;
+  inset: 0;
+  z-index: -1; /* behind all page content */
+  pointer-events: none;
+  background:
+    /* vignette */
+    radial-gradient(ellipse at 60% 50%, transparent 35%, rgba(0, 0, 0, 0.7) 100%),
+    /* soft warm glow on the right */
+    radial-gradient(circle at 85% 30%, rgba(205, 165, 95, 0.22) 0%, transparent 55%),
+    /* charcoal > khaki > sand */
+    linear-gradient(
+      105deg,
+      #050607 0%,
+      #101214 22%,
+      #23221e 45%,
+      #3a3326 68%,
+      #4f432e 100%
+    );
+}

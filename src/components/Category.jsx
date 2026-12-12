@@ -42,15 +42,18 @@ const categories = [
     active: true, 
     pos: "center" 
   },
-  { 
-    id: 5, 
-    title: "Food & Beverage", 
-    path: "/food", 
-    img: "/assets/food.jpg", 
-    type: "Commercial", 
-    active: false, 
-    pos: "center" 
-  } 
+  {
+id: 5,
+title: "AI & Creative",
+path: "/ai-creative",
+mediaType: "image",
+videoSrc: "/assets/ai.jpg",
+img: "/assets/ai.jpg",
+type: "Creative Technology",
+active: true,
+pos: "center 75%",
+hasAudio: true
+}
 ];
 
 const Category = () => {
